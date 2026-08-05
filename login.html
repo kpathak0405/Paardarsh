@@ -298,6 +298,11 @@
         <div class="login-message" id="login-message"></div>
 
         <div class="input-group">
+          <label for="fullname" class="label-text">Full Name</label>
+          <input type="text" id="fullname" placeholder="Aarav Sharma" required>
+        </div>
+
+        <div class="input-group">
           <label for="username" class="label-text" id="label-user">NGO Email / ID</label>
           <input type="email" id="username" placeholder="contact@seedsindia.org" required>
         </div>
@@ -442,12 +447,23 @@
       hideMessage();
       setLoading(true);
 
+      const fullname = document.getElementById('fullname').value.trim();
       const email = document.getElementById('username').value.trim();
       const password = document.getElementById('password').value;
+
+      if (fullname) {
+        localStorage.setItem('paardarsh_user_fullname', fullname);
+      }
+      if (email) {
+        localStorage.setItem('paardarsh_user_email', email);
+      }
 
       try {
         const userCredential = await window.signInWithEmailAndPassword(auth, email, password);
         localStorage.setItem('paardarsh_role', currentRole);
+        if (fullname && userCredential.user) {
+          userCredential.user.displayName = fullname;
+        }
         showMessage('Login successful! Redirecting…', 'success');
         setTimeout(() => { window.location.href = getRedirectUrl(); }, 800);
       } catch (error) {
@@ -467,6 +483,14 @@
       try {
         localStorage.setItem('paardarsh_role', currentRole);
         const result = await window.signInWithPopup(auth, window.googleProvider);
+        if (result && result.user) {
+          if (result.user.displayName) {
+            localStorage.setItem('paardarsh_user_fullname', result.user.displayName);
+          }
+          if (result.user.email) {
+            localStorage.setItem('paardarsh_user_email', result.user.email);
+          }
+        }
         showMessage('Login successful! Redirecting…', 'success');
         setTimeout(() => { window.location.href = getRedirectUrl(); }, 800);
       } catch (error) {

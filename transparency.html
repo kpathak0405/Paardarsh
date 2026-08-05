@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Paardarsh Transparency Portal — Donate in INR to verified Indian NGOs and audit every rupee spent via tamper-proof Ethereum Sepolia blockchain records.">
+  <title>Paardarsh — Transparency Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Sora:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="transparency.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.7.0/ethers.umd.min.js"></script>
+</head>
+
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════
+       NAVIGATION
+  ═══════════════════════════════════════════════════════ -->
+  <nav id="nav" role="navigation" aria-label="Primary">
+    <a href="index.html" class="nav-wordmark" aria-label="Paardarsh — home">Paardarsh<span class="nav-period"
+        aria-hidden="true">.</span></a>
+    <div class="nav-links">
+      <a href="index.html#services" class="nav-link">NGOs</a>
+      <a href="index.html#dates" class="nav-link">Events</a>
+      <a href="index.html#close" class="nav-link">Contact</a>
+    </div>
+    <div class="nav-buttons">
+      <a href="login.html" class="nav-pill nav-pill--login">Login</a>
+      <a href="#" class="nav-pill" onclick="document.querySelector('[data-tab=panel-donor]').click();">Donate ₹</a>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════════════════
+       TAB BAR
+  ═══════════════════════════════════════════════════════ -->
+  <div class="tp-tabs" role="tablist" aria-label="Portal sections">
+    <button class="tp-tab active" data-tab="panel-donor" role="tab" aria-selected="true" id="tab-donor">
+      <svg class="tp-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+      Donate (INR ₹)
+    </button>
+    <button class="tp-tab" data-tab="panel-admin" role="tab" aria-selected="false" id="tab-admin">
+      <svg class="tp-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+      NGO Admin (Blockchain)
+    </button>
+    <button class="tp-tab" data-tab="panel-audit" role="tab" aria-selected="false" id="tab-audit">
+      <svg class="tp-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Public Audit Feed
+    </button>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       PANEL 1 — DONOR PORTAL (INR Payments)
+  ═══════════════════════════════════════════════════════ -->
+  <section class="tp-panel active" id="panel-donor" role="tabpanel" aria-labelledby="tab-donor">
+
+    <div class="tp-section-label">Donor Portal</div>
+    <h1 class="tp-section-title">Make a Donation in <em style="color: var(--amber);">₹ INR</em></h1>
+    <p class="tp-section-subtitle">
+      Support verified Indian NGOs with a secure dummy payment. No cryptocurrency or wallet needed — 
+      donate in Indian Rupees and receive an instant receipt.
+    </p>
+
+    <!-- Stats Row -->
+    <div class="tp-stats-row">
+      <div class="tp-stat-card">
+        <div class="tp-stat-label">Total INR Raised</div>
+        <div class="tp-stat-value" id="stat-total-raised"><span class="currency">₹</span>0</div>
+      </div>
+      <div class="tp-stat-card">
+        <div class="tp-stat-label">Donations Made</div>
+        <div class="tp-stat-value" id="stat-donations">0</div>
+      </div>
+      <div class="tp-stat-card">
+        <div class="tp-stat-label">Partner NGOs</div>
+        <div class="tp-stat-value">15</div>
+      </div>
+    </div>
+
+    <!-- Donation Form -->
+    <form class="tp-form" id="donor-form" autocomplete="off">
+      <div class="tp-form-grid">
+        <div class="tp-field">
+          <label for="donor-name">Full Name</label>
+          <input type="text" id="donor-name" placeholder="Aarav Sharma" required>
+        </div>
+        <div class="tp-field">
+          <label for="donor-email">Email Address</label>
+          <input type="email" id="donor-email" placeholder="aarav@example.com" required>
+        </div>
+        <div class="tp-field full">
+          <label for="donor-ngo">Select NGO</label>
+          <select id="donor-ngo" required>
+            <option value="">Choose an organization...</option>
+          </select>
+        </div>
+        <div class="tp-field full">
+          <label for="donor-amount">Donation Amount (₹ INR)</label>
+          <input type="number" id="donor-amount" placeholder="500" min="1" max="10000000" required>
+        </div>
+      </div>
+      <button type="submit" class="tp-btn" id="btn-donate-now">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+        Donate Now
+      </button>
+    </form>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       PANEL 2 — NGO ADMIN PORTAL (Blockchain Logging)
+  ═══════════════════════════════════════════════════════ -->
+  <section class="tp-panel" id="panel-admin" role="tabpanel" aria-labelledby="tab-admin">
+
+    <div class="tp-section-label">NGO Transparency Portal</div>
+    <h1 class="tp-section-title">Log Expenditures on <em style="color: var(--amber);">Sepolia</em></h1>
+    <p class="tp-section-subtitle">
+      Connect your admin MetaMask wallet to log NGO expenditures (in ₹ INR) as immutable records 
+      on the Ethereum Sepolia Testnet blockchain. Every entry becomes a tamper-proof audit trail.
+    </p>
+
+    <!-- Wallet Connection Bar -->
+    <div class="tp-wallet-bar">
+      <div class="tp-wallet-status">
+        <div class="tp-wallet-dot" id="wallet-dot"></div>
+        <span class="tp-wallet-text" id="wallet-text">Not Connected</span>
+        <span class="tp-wallet-address" id="wallet-address" style="display: none;"></span>
+        <span class="tp-wallet-network" id="wallet-network" style="display: none;">Ethereum Sepolia</span>
+      </div>
+      <button class="tp-btn tp-btn--sm" id="btn-connect-wallet">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+        Connect Admin Wallet
+      </button>
+    </div>
+
+    <!-- Expense Form -->
+    <form class="tp-form" id="expense-form" autocomplete="off">
+      <div class="tp-form-grid">
+        <div class="tp-field full">
+          <label for="admin-ngo">NGO Name / ID</label>
+          <select id="admin-ngo" required>
+            <option value="">Select NGO...</option>
+          </select>
+        </div>
+        <div class="tp-field">
+          <label for="admin-amount">Amount Spent (₹ INR)</label>
+          <input type="number" id="admin-amount" placeholder="25000" min="1" required>
+        </div>
+        <div class="tp-field">
+          <label for="admin-category">Expense Category</label>
+          <select id="admin-category" required>
+            <option value="">Select category...</option>
+          </select>
+        </div>
+        <div class="tp-field full">
+          <label for="admin-receipt-url">Receipt / Proof URL (optional)</label>
+          <input type="url" id="admin-receipt-url" placeholder="https://drive.google.com/file/...">
+        </div>
+      </div>
+      <button type="submit" class="tp-btn" id="btn-log-expense" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Log Expense on Sepolia Blockchain
+      </button>
+    </form>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       PANEL 3 — PUBLIC AUDIT FEED (Read-Only)
+  ═══════════════════════════════════════════════════════ -->
+  <section class="tp-panel" id="panel-audit" role="tabpanel" aria-labelledby="tab-audit">
+
+    <div class="tp-section-label">Public Audit Ledger</div>
+    <h1 class="tp-section-title">Blockchain <em style="color: var(--amber);">Transparency</em> Feed</h1>
+    <p class="tp-section-subtitle">
+      Every NGO expenditure logged on the Ethereum Sepolia blockchain is displayed below. 
+      No wallet or login required — anyone can verify where donations were spent.
+    </p>
+
+    <div class="tp-audit-controls">
+      <button class="tp-btn tp-btn--outline tp-btn--sm" id="btn-load-audit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+        Refresh Feed
+      </button>
+      <span class="tp-stat-label" style="margin: 0;">Total Records: <strong style="color: var(--ink);" id="audit-count">0</strong></span>
+      <a href="#" class="tp-verified-badge" id="audit-contract-link" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        View Contract on Etherscan
+      </a>
+    </div>
+
+    <div class="tp-audit-grid" id="audit-grid">
+      <!-- Expense cards populated by app.js -->
+    </div>
+
+    <!-- Empty State -->
+    <div class="tp-empty" id="audit-empty" style="display: none;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+      </svg>
+      <div class="tp-empty-title">No Expenses Logged Yet</div>
+      <p class="tp-empty-text">
+        Once NGO administrators log expenditures on the Ethereum Sepolia blockchain, 
+        they will appear here as tamper-proof audit records.
+      </p>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       PAYMENT MODAL (Dummy Razorpay Checkout)
+  ═══════════════════════════════════════════════════════ -->
+  <div class="tp-modal-overlay" id="payment-modal">
+    <div class="tp-modal">
+
+      <!-- Header -->
+      <div class="tp-modal-header">
+        <div class="tp-modal-brand">
+          <div class="tp-modal-brand-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+          </div>
+          <div>
+            <div class="tp-modal-brand-name">Paardarsh Pay</div>
+            <div class="tp-modal-brand-sub">Powered by Razorpay (Demo)</div>
+          </div>
+        </div>
+        <button class="tp-modal-close" id="modal-close" aria-label="Close modal">✕</button>
+      </div>
+
+      <!-- Amount Strip -->
+      <div class="tp-modal-amount-strip">
+        <div class="tp-modal-amount-label">Payment Amount</div>
+        <div class="tp-modal-amount-value" id="modal-amount-value">₹0</div>
+        <div class="tp-modal-ngo-name" id="modal-ngo-name">Donating to NGO</div>
+      </div>
+
+      <!-- Body -->
+      <div class="tp-modal-body">
+
+        <!-- Payment Method Tabs -->
+        <div class="tp-modal-tabs">
+          <button class="tp-modal-tab active" type="button" data-pay="pay-card">Card</button>
+          <button class="tp-modal-tab" type="button" data-pay="pay-upi">UPI</button>
+          <button class="tp-modal-tab" type="button" data-pay="pay-netbanking">Net Banking</button>
+        </div>
+
+        <!-- Card Payment -->
+        <div class="tp-modal-pay-section active" id="pay-card">
+          <div class="tp-modal-field">
+            <label>Card Number</label>
+            <input type="text" placeholder="4111 1111 1111 1111" maxlength="19">
+          </div>
+          <div class="tp-modal-card-row">
+            <div class="tp-modal-field">
+              <label>Expiry</label>
+              <input type="text" placeholder="MM / YY" maxlength="7">
+            </div>
+            <div class="tp-modal-field">
+              <label>CVV</label>
+              <input type="text" placeholder="123" maxlength="4">
+            </div>
+          </div>
+          <div class="tp-modal-field">
+            <label>Cardholder Name</label>
+            <input type="text" placeholder="AARAV SHARMA">
+          </div>
+        </div>
+
+        <!-- UPI Payment -->
+        <div class="tp-modal-pay-section" id="pay-upi">
+          <div class="tp-modal-field">
+            <label>UPI ID</label>
+            <input type="text" placeholder="aarav@okicici">
+          </div>
+        </div>
+
+        <!-- Net Banking -->
+        <div class="tp-modal-pay-section" id="pay-netbanking">
+          <div class="tp-modal-field">
+            <label>Select Bank</label>
+            <input type="text" placeholder="State Bank of India" list="banks-list">
+            <datalist id="banks-list">
+              <option value="State Bank of India">
+              <option value="HDFC Bank">
+              <option value="ICICI Bank">
+              <option value="Axis Bank">
+              <option value="Punjab National Bank">
+              <option value="Bank of Baroda">
+              <option value="Kotak Mahindra Bank">
+            </datalist>
+          </div>
+        </div>
+
+        <!-- Pay Button -->
+        <button class="tp-modal-pay-btn" id="modal-pay-btn" type="button">Pay ₹0</button>
+
+        <!-- Security Badge -->
+        <div class="tp-modal-secure">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Secured with 256-bit SSL encryption &middot; Razorpay Demo Mode
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       PROCESSING OVERLAY
+  ═══════════════════════════════════════════════════════ -->
+  <div class="tp-processing" id="payment-processing">
+    <div class="tp-spinner"></div>
+    <div class="tp-processing-text" id="processing-text">Processing payment...</div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SUCCESS RECEIPT
+  ═══════════════════════════════════════════════════════ -->
+  <div class="tp-receipt" id="payment-receipt">
+    <div class="tp-receipt-card">
+      <div class="tp-receipt-check">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+      </div>
+      <div class="tp-receipt-title">Payment Successful!</div>
+      <div class="tp-receipt-sub">Your donation has been received. Thank you for your generosity.</div>
+      <div class="tp-receipt-details">
+        <div class="tp-receipt-row">
+          <span class="tp-receipt-row-label">Transaction ID</span>
+          <span class="tp-receipt-row-value" id="receipt-txid">PD-XXXX</span>
+        </div>
+        <div class="tp-receipt-row">
+          <span class="tp-receipt-row-label">NGO</span>
+          <span class="tp-receipt-row-value" id="receipt-ngo">—</span>
+        </div>
+        <div class="tp-receipt-row">
+          <span class="tp-receipt-row-label">Donor</span>
+          <span class="tp-receipt-row-value" id="receipt-donor">—</span>
+        </div>
+        <div class="tp-receipt-row">
+          <span class="tp-receipt-row-label">Amount</span>
+          <span class="tp-receipt-row-value amount" id="receipt-amount">₹0</span>
+        </div>
+        <div class="tp-receipt-row">
+          <span class="tp-receipt-row-label">Date</span>
+          <span class="tp-receipt-row-value" id="receipt-date">—</span>
+        </div>
+        <div class="tp-receipt-row">
+          <span class="tp-receipt-row-label">Method</span>
+          <span class="tp-receipt-row-value" id="receipt-method">Razorpay (Dummy)</span>
+        </div>
+      </div>
+      <button class="tp-btn" id="receipt-close-btn" style="width: 100%; justify-content: center;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        Done
+      </button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       BLOCKCHAIN TX STATUS OVERLAY
+  ═══════════════════════════════════════════════════════ -->
+  <div class="tp-tx-status" id="tx-status">
+    <div class="tp-tx-status-icon" id="tx-status-icon">
+      <div class="tp-spinner"></div>
+    </div>
+    <div class="tp-tx-status-text" id="tx-status-text">Awaiting MetaMask Signature...</div>
+    <div class="tp-tx-status-sub" id="tx-status-sub"></div>
+    <a class="tp-tx-link" id="tx-status-link" href="#" target="_blank" rel="noopener" style="display: none;">View on Etherscan →</a>
+    <button class="tp-btn tp-btn--sm" id="tx-close-btn" style="display: none; margin-top: 12px;">
+      Close
+    </button>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════════════════ -->
+  <footer class="tp-footer">
+    <span class="tp-footer-copy">&copy; 2026 Paardarsh Studio &middot; Nagpur, India &middot; Transparency Portal</span>
+    <div style="display: flex; gap: 20px; align-items: center;">
+      <a href="index.html" class="tp-footer-link">← Back to Main Site</a>
+      <a href="#" class="tp-footer-link" id="footer-etherscan-link" target="_blank" rel="noopener">Etherscan Contract →</a>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    // Set Etherscan links dynamically after app.js loads
+    document.addEventListener('DOMContentLoaded', () => {
+      const addr = typeof CONTRACT_ADDRESS !== 'undefined' ? CONTRACT_ADDRESS : '0x0000000000000000000000000000000000000000';
+      const base = typeof ETHERSCAN_BASE !== 'undefined' ? ETHERSCAN_BASE : 'https://sepolia.etherscan.io';
+      const url = `${base}/address/${addr}`;
+      const el1 = document.getElementById('audit-contract-link');
+      const el2 = document.getElementById('footer-etherscan-link');
+      if (el1) el1.href = url;
+      if (el2) el2.href = url;
+    });
+  </script>
+  <script type="module" src="firebase-config.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
