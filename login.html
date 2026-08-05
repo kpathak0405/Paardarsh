@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Paardarsh — Access the NGO and Admin portal to manage transparent donation experiences.">
+  <title>Login — Paardarsh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Sora:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ─────────────────────────────────────────────────────────── */
+    /* LOGIN LAYOUT                                                */
+    /* ─────────────────────────────────────────────────────────── */
+    .login-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: calc(100vh - var(--nav-h));
+      margin-top: var(--nav-h);
+      padding: 40px 20px;
+    }
+
+    .login-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      width: 100%;
+      max-width: 440px;
+      padding: 40px;
+      box-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.4),
+        0 24px 64px rgba(0, 0, 0, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tab-slider-container {
+      position: relative;
+      display: flex;
+      background: rgba(228, 236, 231, 0.04);
+      border: 1px solid var(--hairline);
+      border-radius: 100px;
+      padding: 4px;
+      margin-bottom: 32px;
+    }
+
+    .tab-slider-bg {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 4px;
+      width: calc(50% - 4px);
+      background: var(--amber);
+      border-radius: 100px;
+      transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+      z-index: 1;
+    }
+
+    .tab-btn {
+      position: relative;
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--ink-2);
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 10px 0;
+      cursor: pointer;
+      z-index: 2;
+      transition: color 0.3s;
+      outline: none;
+    }
+
+    .tab-btn.active {
+      color: #15201A;
+    }
+
+    .login-form {
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .login-form.switching {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+
+    .login-title {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .login-subtitle {
+      font-family: var(--font-body);
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 32px;
+    }
+
+    .input-group {
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .input-group label {
+      color: var(--ink-2);
+    }
+
+    .input-group input {
+      background: rgba(228, 236, 231, 0.04);
+      border: 1px solid var(--hairline);
+      border-radius: 6px;
+      padding: 12px 16px;
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 13.5px;
+      transition: border-color 0.25s, background 0.25s;
+    }
+
+    .input-group input:focus {
+      outline: none;
+      border-color: rgba(232, 145, 60, 0.5);
+      background: rgba(228, 236, 231, 0.08);
+    }
+
+    .login-submit {
+      width: 100%;
+      justify-content: center;
+      margin-top: 8px;
+      padding: 14px;
+      font-size: 11px;
+    }
+
+    /* ── Divider ─────────────────────────────────────────────── */
+    .login-divider {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 28px 0;
+    }
+
+    .login-divider::before,
+    .login-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--hairline);
+    }
+
+    .login-divider span {
+      font-family: var(--font-body);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* ── Google button ───────────────────────────────────────── */
+    .btn-google {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 12px 16px;
+      background: rgba(228, 236, 231, 0.06);
+      border: 1px solid var(--hairline);
+      border-radius: 6px;
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: background 0.25s, border-color 0.25s;
+    }
+
+    .btn-google:hover {
+      background: rgba(228, 236, 231, 0.12);
+      border-color: rgba(228, 236, 231, 0.25);
+    }
+
+    .btn-google svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    /* ── Error / Status messages ──────────────────────────────── */
+    .login-message {
+      font-family: var(--font-body);
+      font-size: 12px;
+      padding: 10px 14px;
+      border-radius: 6px;
+      margin-bottom: 20px;
+      display: none;
+      line-height: 1.5;
+    }
+
+    .login-message--error {
+      background: rgba(220, 53, 69, 0.12);
+      border: 1px solid rgba(220, 53, 69, 0.25);
+      color: #f87171;
+    }
+
+    .login-message--success {
+      background: rgba(61, 163, 135, 0.12);
+      border: 1px solid rgba(61, 163, 135, 0.25);
+      color: var(--teal);
+    }
+
+    .login-footer {
+      text-align: center;
+      margin-top: 24px;
+    }
+
+    .forgot-link {
+      font-family: var(--font-body);
+      font-size: 11px;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.05em;
+      transition: color 0.2s;
+    }
+
+    .forgot-link:hover {
+      color: var(--amber);
+    }
+
+    .login-submit:disabled,
+    .btn-google:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+  <nav id="nav" role="navigation" aria-label="Primary">
+    <a href="index.html" class="nav-wordmark" aria-label="Paardarsh — home">Paardarsh<span class="nav-period"
+        aria-hidden="true">.</span></a>
+    <div class="nav-links">
+      <a href="index.html#services" class="nav-link" id="nav-services">NGOs</a>
+      <a href="index.html#dates" class="nav-link" id="nav-dates">Events</a>
+      <a href="index.html#close" class="nav-link" id="nav-contact">Contact</a>
+    </div>
+    <div class="nav-buttons">
+      <a href="login.html" class="nav-pill nav-pill--login" id="nav-login">Login</a>
+      <a href="index.html#close" class="nav-pill" id="nav-cta">Donate</a>
+    </div>
+  </nav>
+
+  <!-- MAIN LOGIN STAGE -->
+  <main class="login-container">
+    <div class="login-card">
+
+      <!-- Signed In Panel (shown if already logged in) -->
+      <div id="already-logged-in-panel" style="display: none; text-align: center; padding: 10px 0;">
+        <h2 class="login-title">Already Signed In</h2>
+        <p class="login-subtitle" id="signed-in-user-text">You are currently logged in.</p>
+        <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 24px;">
+          <button type="button" class="btn-primary" style="justify-content: center; width: 100%;" id="btn-continue-dashboard">Continue to Dashboard</button>
+          <button type="button" class="btn-ghost" style="justify-content: center; width: 100%;" id="btn-logout-panel">Log Out</button>
+        </div>
+      </div>
+
+      <!-- Sliding selector -->
+      <div class="tab-slider-container">
+        <div class="tab-slider-bg" id="tab-slider-bg"></div>
+        <button class="tab-btn active" id="tab-ngo">NGO</button>
+        <button class="tab-btn" id="tab-admin">Admin</button>
+      </div>
+
+      <!-- Auth Form -->
+      <form id="login-form" class="login-form">
+        <h2 class="login-title" id="login-title">NGO Login</h2>
+        <p class="login-subtitle" id="login-subtitle">Access your organization portal and manage donations</p>
+
+        <!-- Status message -->
+        <div class="login-message" id="login-message"></div>
+
+        <div class="input-group">
+          <label for="username" class="label-text" id="label-user">NGO Email / ID</label>
+          <input type="email" id="username" placeholder="contact@seedsindia.org" required>
+        </div>
+
+        <div class="input-group">
+          <label for="password" class="label-text">Password</label>
+          <input type="password" id="password" placeholder="••••••••" required>
+        </div>
+
+        <button type="submit" class="btn-primary login-submit" id="btn-submit">Sign In</button>
+
+        <!-- Divider -->
+        <div class="login-divider"><span>or continue with</span></div>
+
+        <!-- Google OAuth button -->
+        <button type="button" class="btn-google" id="btn-google">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/>
+            <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+            <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+            <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+          </svg>
+          Sign in with Google
+        </button>
+
+        <div class="login-footer">
+          <a href="#" class="forgot-link" id="btn-forgot">Forgot Password?</a>
+        </div>
+      </form>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer-strip" style="padding: 20px 40px; margin-top: auto;" role="contentinfo">
+    <span class="footer-copy">&copy; 2026 Paardarsh Studio &middot; Nagpur, India &middot; All rights reserved</span>
+  </footer>
+
+  <!-- Firebase Config (ES module) -->
+  <script type="module" src="firebase-config.js"></script>
+
+  <!-- Login Logic (waits for firebase-config.js to load) -->
+  <script type="module">
+    /* ─────────────────────────────────────────────────────────
+       Wait for Firebase globals from firebase-config.js
+    ───────────────────────────────────────────────────────── */
+    function waitForFirebase() {
+      return new Promise((resolve) => {
+        const check = () => {
+          if (window.firebaseAuth) resolve();
+          else setTimeout(check, 50);
+        };
+        check();
+      });
+    }
+
+    await waitForFirebase();
+
+    const auth = window.firebaseAuth;
+
+    /* ─────────────────────────────────────────────────────────
+       State
+    ───────────────────────────────────────────────────────── */
+    let currentRole = 'ngo';
+
+    function getRedirectUrl() {
+      const returnUrl = localStorage.getItem('paardarsh_return_url');
+      if (returnUrl) {
+        localStorage.removeItem('paardarsh_return_url');
+        return returnUrl;
+      }
+      const role = localStorage.getItem('paardarsh_role') || currentRole;
+      return role === 'admin' ? 'admin.html' : 'index.html';
+    }
+
+    /* ─────────────────────────────────────────────────────────
+       UI helpers
+    ───────────────────────────────────────────────────────── */
+    function showMessage(text, type) {
+      const el = document.getElementById('login-message');
+      el.textContent = text;
+      el.className = 'login-message login-message--' + type;
+      el.style.display = 'block';
+    }
+
+    function hideMessage() {
+      document.getElementById('login-message').style.display = 'none';
+    }
+
+    function setLoading(isLoading) {
+      document.getElementById('btn-submit').disabled = isLoading;
+      document.getElementById('btn-google').disabled = isLoading;
+      document.getElementById('btn-submit').textContent = isLoading ? 'Signing in…' : 'Sign In';
+    }
+
+    /* ─────────────────────────────────────────────────────────
+       Tab switching (NGO / Admin)
+    ───────────────────────────────────────────────────────── */
+    function switchTab(role, btn) {
+      currentRole = role;
+      const bg = document.getElementById('tab-slider-bg');
+      const buttons = document.querySelectorAll('.tab-btn');
+      const form = document.getElementById('login-form');
+      const title = document.getElementById('login-title');
+      const subtitle = document.getElementById('login-subtitle');
+      const labelUser = document.getElementById('label-user');
+      const inputUser = document.getElementById('username');
+
+      bg.style.transform = role === 'ngo' ? 'translateX(0)' : 'translateX(100%)';
+
+      buttons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      hideMessage();
+      form.classList.add('switching');
+      setTimeout(() => {
+        if (role === 'ngo') {
+          title.innerText = 'NGO Login';
+          subtitle.innerText = 'Access your organization portal and manage donations';
+          labelUser.innerText = 'NGO Email / ID';
+          inputUser.value = '';
+          inputUser.placeholder = 'contact@seedsindia.org';
+        } else {
+          title.innerText = 'Admin Login';
+          subtitle.innerText = 'System administration control panel and audits';
+          labelUser.innerText = 'Admin Email';
+          inputUser.value = '';
+          inputUser.placeholder = 'admin@paardarsh.studio';
+        }
+        form.classList.remove('switching');
+      }, 200);
+    }
+
+    document.getElementById('tab-ngo').addEventListener('click', function () { switchTab('ngo', this); });
+    document.getElementById('tab-admin').addEventListener('click', function () { switchTab('admin', this); });
+
+    /* ─────────────────────────────────────────────────────────
+       Email / Password login
+    ───────────────────────────────────────────────────────── */
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      hideMessage();
+      setLoading(true);
+
+      const email = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value;
+
+      try {
+        const userCredential = await window.signInWithEmailAndPassword(auth, email, password);
+        localStorage.setItem('paardarsh_role', currentRole);
+        showMessage('Login successful! Redirecting…', 'success');
+        setTimeout(() => { window.location.href = getRedirectUrl(); }, 800);
+      } catch (error) {
+        const msg = firebaseErrorMessage(error.code);
+        showMessage(msg, 'error');
+        setLoading(false);
+      }
+    });
+
+    /* ─────────────────────────────────────────────────────────
+       Google Sign-In (popup)
+    ───────────────────────────────────────────────────────── */
+    document.getElementById('btn-google').addEventListener('click', async () => {
+      hideMessage();
+      setLoading(true);
+
+      try {
+        localStorage.setItem('paardarsh_role', currentRole);
+        const result = await window.signInWithPopup(auth, window.googleProvider);
+        showMessage('Login successful! Redirecting…', 'success');
+        setTimeout(() => { window.location.href = getRedirectUrl(); }, 800);
+      } catch (error) {
+        if (error.code === 'auth/popup-closed-by-user') {
+          hideMessage();
+        } else {
+          showMessage(firebaseErrorMessage(error.code), 'error');
+        }
+        setLoading(false);
+      }
+    });
+
+    /* ─────────────────────────────────────────────────────────
+       Forgot Password
+    ───────────────────────────────────────────────────────── */
+    document.getElementById('btn-forgot').addEventListener('click', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('username').value.trim();
+
+      if (!email) {
+        showMessage('Enter your email above first, then click Forgot Password.', 'error');
+        return;
+      }
+
+      hideMessage();
+      try {
+        await window.sendPasswordResetEmail(auth, email);
+        showMessage('Password reset email sent! Check your inbox.', 'success');
+      } catch (error) {
+        showMessage(firebaseErrorMessage(error.code), 'error');
+      }
+    });
+
+    /* ─────────────────────────────────────────────────────────
+       Auth state listener — display signed-in panel or login form
+    ───────────────────────────────────────────────────────── */
+    const sliderContainer = document.querySelector('.tab-slider-container');
+    const loginForm = document.getElementById('login-form');
+    const loggedInPanel = document.getElementById('already-logged-in-panel');
+    const signedInText = document.getElementById('signed-in-user-text');
+    const btnContinue = document.getElementById('btn-continue-dashboard');
+    const btnLogoutPanel = document.getElementById('btn-logout-panel');
+
+    btnContinue.addEventListener('click', () => {
+      window.location.href = getRedirectUrl();
+    });
+
+    btnLogoutPanel.addEventListener('click', async () => {
+      await window.firebaseSignOut(auth);
+      localStorage.removeItem('paardarsh_role');
+    });
+
+    window.onAuthStateChanged(auth, (user) => {
+      if (user) {
+        const role = localStorage.getItem('paardarsh_role') || 'NGO';
+        const email = user.email || 'User';
+        signedInText.textContent = `Signed in as ${email} (${role.toUpperCase()})`;
+        sliderContainer.style.display = 'none';
+        loginForm.style.display = 'none';
+        loggedInPanel.style.display = 'block';
+      } else {
+        sliderContainer.style.display = 'flex';
+        loginForm.style.display = 'block';
+        loggedInPanel.style.display = 'none';
+        hideMessage();
+        setLoading(false);
+      }
+    });
+
+    /* ─────────────────────────────────────────────────────────
+       Friendly Firebase error messages
+    ───────────────────────────────────────────────────────── */
+    function firebaseErrorMessage(code) {
+      const map = {
+        'auth/invalid-email': 'Please enter a valid email address.',
+        'auth/user-disabled': 'This account has been disabled. Contact support.',
+        'auth/user-not-found': 'No account found with this email.',
+        'auth/wrong-password': 'Incorrect password. Please try again.',
+        'auth/invalid-credential': 'Invalid email or password. Please try again.',
+        'auth/too-many-requests': 'Too many attempts. Please wait and try again.',
+        'auth/network-request-failed': 'Network error. Check your connection.',
+        'auth/popup-blocked': 'Popup was blocked. Please allow popups for this site.',
+        'auth/account-exists-with-different-credential': 'An account already exists with this email using a different sign-in method.',
+      };
+      return map[code] || 'Authentication failed. Please try again.';
+    }
+  </script>
+
+</body>
+
+</html>

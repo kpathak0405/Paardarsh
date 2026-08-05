@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Paardarsh — Admin Dashboard. Full studio experience with active donation management.">
+  <title>Paardarsh — Admin Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Sora:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Admin specific badge & payment button overlay */
+    .admin-card-badge {
+      display: inline-block;
+      margin-bottom: 8px;
+      padding: 3px 10px;
+      background: rgba(61, 163, 135, 0.18);
+      border: 1px solid rgba(61, 163, 135, 0.3);
+      color: #5ee0b8;
+      border-radius: 100px;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .btn-pay {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 22px;
+      font-family: var(--font-body);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #15201A;
+      background: var(--amber);
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.3s;
+      white-space: nowrap;
+    }
+
+    .btn-pay:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 4px 16px rgba(232, 145, 60, 0.35),
+        0 8px 32px rgba(232, 145, 60, 0.2);
+    }
+
+    .btn-pay:active {
+      transform: translateY(0);
+    }
+
+    .btn-pay::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.25),
+        transparent
+      );
+      animation: shimmer 2.5s infinite;
+    }
+
+    @keyframes shimmer {
+      0% { left: -100%; }
+      100% { left: 200%; }
+    }
+
+    .btn-pay svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    /* Auth loading state */
+    #admin-loading {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background: var(--ground);
+      color: var(--muted);
+      font-family: var(--font-body);
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- LOADING GATE -->
+  <div id="admin-loading">
+    <p>Verifying admin access…</p>
+  </div>
+
+  <!-- MAIN ADMIN APP STAGE (hidden until auth confirmed) -->
+  <div id="admin-content" style="display: none;">
+
+    <!-- ═══════════════════════════════════════════════════════
+         NAVIGATION
+    ═══════════════════════════════════════════════════════ -->
+    <nav id="nav" role="navigation" aria-label="Primary">
+      <a href="#" class="nav-wordmark" aria-label="Paardarsh — home">Paardarsh<span class="nav-period"
+          aria-hidden="true">.</span></a>
+      <div class="nav-links">
+        <div class="nav-item-dropdown">
+          <a href="#services" class="nav-link" id="nav-services">NGOs <span class="dropdown-caret">▾</span></a>
+          
+          <!-- NGO Dropdown Menu -->
+          <div class="ngo-dropdown-menu">
+            <div class="ngo-dropdown-header">
+              <span class="label-text">Partner NGOs</span>
+              <span class="label-text" style="color: var(--amber);">15 Organizations</span>
+            </div>
+            <div class="ngo-dropdown-grid">
+              <!-- Flood -->
+              <a href="flood.html" class="ngo-dropdown-item">
+                <div class="ngo-dummy-logo">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+                </div>
+                <div class="ngo-dropdown-text">
+                  <span class="ngo-dropdown-name">Aahwahan Foundation</span>
+                  <span class="ngo-dropdown-cause">Flood Relief</span>
+                </div>
+              </a>
+              <a href="flood.html" class="ngo-dropdown-item">
+                <div class="ngo-dummy-logo">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+                </div>
+                <div class="ngo-dropdown-text">
+                  <span class="ngo-dropdown-name">SEEDS India</span>
+                  <span class="ngo-dropdown-cause">Flood Relief</span>
+                </div>
+              </a>
+              <a href="flood.html" class="ngo-dropdown-item">
+                <div class="ngo-dummy-logo">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+                </div>
+                <div class="ngo-dropdown-text">
+                  <span class="ngo-dropdown-name">Reliance Foundation</span>
+                  <span class="ngo-dropdown-cause">Flood Relief</span>
+                </div>
+              </a>
+              <a href="flood.html" class="ngo-dropdown-item">
+                <div class="ngo-dummy-logo">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+                </div>
+                <div class="ngo-dropdown-text">
+                  <span class="ngo-dropdown-name">Bal Raksha Bharat</span>
+                  <span class="ngo-dropdown-cause">Flood Relief</span>
+                </div>
+              </a>
+              <!-- Healthcare -->
+              <a href="healthcare.html" class="ngo-dropdown-item">
+                <div class="ngo-dummy-logo">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                </div>
+                <div class="ngo-dropdown-text">
+                  <span class="ngo-dropdown-name">HelpAge India</span>
+                  <span class="ngo-dropdown-cause">Healthcare</span>
+                </div>
+              </a>
+              <a href="healthcare.html" class="ngo-dropdown-item">
+                <div class="ngo-dummy-logo">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                </div>
+                <div class="ngo-dropdown-text">
+                  <span class="ngo-dropdown-name">People to People Health</span>
+                  <span class="ngo-dropdown-cause">Healthcare</span>
+                </div>
+              </a>
+              <a href="healthcare.html" class="ngo-dropdown-item">
+                <div class="ngo-dummy-logo">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                </div>
+                <div class="ngo-dropdown-text">
+                  <span class="ngo-dropdown-name">ActionAid Association</span>
+                  <span class="ngo-dropdown-cause">Healthcare</span>
+                </div>
+              </a>
+              <!-- Empowerment -->
+              <a href="empowerment.html" class="ngo-dropdown-item">
+                <div class="ngo-dummy-logo">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>
+                </div>
+                <div class="ngo-dropdown-text">
+                  <span class="ngo-dropdown-name">SEWA</span>
+                  <span class="ngo-dropdown-cause">Women Empowerment</span>
+                </div>
+              </a>
+              <a href="empowerment.html" class="ngo-dropdown-item">
+                <div class="ngo-dummy-logo">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>
+                </div>
+                <div class="ngo-dropdown-text">
+                  <span class="ngo-dropdown-name">Breakthrough India</span>
+                  <span class="ngo-dropdown-cause">Women Empowerment</span>
+                </div>
+              </a>
+              <a href="empowerment.html" class="ngo-dropdown-item">
+                <div class="ngo-dummy-logo">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>
+                </div>
+                <div class="ngo-dropdown-text">
+                  <span class="ngo-dropdown-name">Azad Foundation</span>
+                  <span class="ngo-dropdown-cause">Women Empowerment</span>
+                </div>
+              </a>
+              <a href="empowerment.html" class="ngo-dropdown-item">
+                <div class="ngo-dummy-logo">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>
+                </div>
+                <div class="ngo-dropdown-text">
+                  <span class="ngo-dropdown-name">Snehalaya</span>
+                  <span class="ngo-dropdown-cause">Women Empowerment</span>
+                </div>
+              </a>
+              <!-- Hunger -->
+              <a href="hunger.html" class="ngo-dropdown-item">
+                <div class="ngo-dummy-logo">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/></svg>
+                </div>
+                <div class="ngo-dropdown-text">
+                  <span class="ngo-dropdown-name">Akshaya Patra Foundation</span>
+                  <span class="ngo-dropdown-cause">Hunger Elimination</span>
+                </div>
+              </a>
+              <a href="hunger.html" class="ngo-dropdown-item">
+                <div class="ngo-dummy-logo">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/></svg>
+                </div>
+                <div class="ngo-dropdown-text">
+                  <span class="ngo-dropdown-name">Mukul Madhav Foundation</span>
+                  <span class="ngo-dropdown-cause">Hunger Elimination</span>
+                </div>
+              </a>
+              <a href="hunger.html" class="ngo-dropdown-item">
+                <div class="ngo-dummy-logo">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/></svg>
+                </div>
+                <div class="ngo-dropdown-text">
+                  <span class="ngo-dropdown-name">Annapoorna Trust</span>
+                  <span class="ngo-dropdown-cause">Hunger Elimination</span>
+                </div>
+              </a>
+              <a href="hunger.html" class="ngo-dropdown-item">
+                <div class="ngo-dummy-logo">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/></svg>
+                </div>
+                <div class="ngo-dropdown-text">
+                  <span class="ngo-dropdown-name">Give.do</span>
+                  <span class="ngo-dropdown-cause">Hunger Elimination</span>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+        <a href="#dates" class="nav-link" id="nav-dates">Events</a>
+        <a href="#close" class="nav-link" id="nav-contact">Contact</a>
+      </div>
+      <div class="nav-buttons">
+        <button id="btn-admin-signout" class="nav-pill nav-pill--login" style="cursor: pointer;">Sign Out</button>
+      </div>
+    </nav>
+
+    <!-- ═══════════════════════════════════════════════════════
+         HERO PORTAL
+    ═══════════════════════════════════════════════════════ -->
+    <section id="hero" class="section-hero">
+      <h1 class="sr-only">Paardarsh Admin Dashboard</h1>
+
+      <div class="hero-stage">
+        <img id="hero-img" class="hero-image" src="screen.webp" alt="Studio portrait with amber backlight and teal fill"
+          loading="eager" decoding="sync">
+
+        <div id="hero-duotone" class="hero-duotone" aria-hidden="true"></div>
+        <div class="hero-veil" aria-hidden="true"></div>
+
+        <div id="panel-left" class="hero-panel hero-panel--left" aria-hidden="true"></div>
+        <div id="panel-right" class="hero-panel hero-panel--right" aria-hidden="true"></div>
+
+        <div id="dot-amber" class="hero-dot hero-dot--amber" aria-hidden="true"></div>
+        <div id="dot-teal" class="hero-dot hero-dot--teal" aria-hidden="true"></div>
+
+        <div class="hero-wordmark-wrap" aria-hidden="true">
+          <div id="hero-wordmark" class="hero-wordmark">
+            <span id="wm-left" class="hero-wordmark__left">Paar</span><span id="wm-right"
+              class="hero-wordmark__right">darsh</span>
+          </div>
+        </div>
+
+        <div class="hero-meta hero-meta--top" aria-hidden="true">
+          <span class="label-text" id="admin-user-tag">Admin Portal</span>
+        </div>
+        <div class="hero-meta hero-meta--bottom" aria-hidden="true">
+          <span class="label-text">Nagpur, India</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════
+         STATEMENT FOLD
+    ═══════════════════════════════════════════════════════ -->
+    <section id="statement" class="section-statement">
+      <div class="statement-inner-grid">
+        <div class="statement-left">
+          <p class="statement-label label-text">Admin Dashboard</p>
+          <h2 class="statement-headline">
+            Where every Donation<br>
+            <em class="amber-text">tells a,</em><br>
+            story.
+          </h2>
+        </div>
+
+        <!-- Live Crisis Funds Tracker with Casino Numbers -->
+        <div class="crisis-funds-wrapper">
+          <div class="crisis-funds-header">
+            <span class="label-text">Live Impact Tracker</span>
+            <h3 class="crisis-funds-title">Total Funds Raised</h3>
+          </div>
+
+          <ul class="crisis-funds-list">
+            <li class="crisis-fund-item">
+              <div class="crisis-fund-info">
+                <span class="crisis-fund-name">Flood Relief</span>
+                <span class="crisis-fund-badge label-text">Disaster Response</span>
+              </div>
+              <div class="crisis-fund-counter">
+                <span class="currency-symbol">₹</span>
+                <span class="casino-number" data-target="14850200">00,000,000</span>
+              </div>
+            </li>
+
+            <li class="crisis-fund-item">
+              <div class="crisis-fund-info">
+                <span class="crisis-fund-name">Healthcare Support</span>
+                <span class="crisis-fund-badge label-text">Medical Care</span>
+              </div>
+              <div class="crisis-fund-counter">
+                <span class="currency-symbol">₹</span>
+                <span class="casino-number" data-target="28420900">00,000,000</span>
+              </div>
+            </li>
+
+            <li class="crisis-fund-item">
+              <div class="crisis-fund-info">
+                <span class="crisis-fund-name">Women Empowerment</span>
+                <span class="crisis-fund-badge label-text">Gender Equality</span>
+              </div>
+              <div class="crisis-fund-counter">
+                <span class="currency-symbol">₹</span>
+                <span class="casino-number" data-target="19670400">00,000,000</span>
+              </div>
+            </li>
+
+            <li class="crisis-fund-item">
+              <div class="crisis-fund-info">
+                <span class="crisis-fund-name">Hunger Elimination</span>
+                <span class="crisis-fund-badge label-text">Nutrition & Meals</span>
+              </div>
+              <div class="crisis-fund-counter">
+                <span class="currency-symbol">₹</span>
+                <span class="casino-number" data-target="32150800">00,000,000</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════
+         SERVICES — 2×2 Floating Card Grid with Admin Donate Buttons
+    ═══════════════════════════════════════════════════════ -->
+    <section id="services" class="section-services">
+      <div class="services-inner">
+
+        <div class="services-header">
+          <p class="label-text services-label">Admin Management</p>
+          <h2 class="services-headline">Ongoing Crisis in India</h2>
+        </div>
+
+        <div class="card-grid" id="card-grid">
+
+          <!-- Card 1 -->
+          <article class="floating-card" id="card-01" onclick="location.href='flood.html'" style="cursor: pointer;">
+            <div class="floating-card__image-wrap">
+              <img src="card-1.png" alt="Flood affected area in India" class="floating-card__image" loading="lazy">
+            </div>
+            <div class="floating-card__body">
+              <span class="floating-card__tag label-text">Flood</span>
+              <h3 class="floating-card__title">Geographic Focus: </h3>
+              <p class="floating-card__desc">
+                &gt;Aahwahan Foundation <br>
+                &gt;SEEDS India <br>
+                &gt;Reliance Foundation <br>
+                &gt;Bal Raksha Bharat <br>
+              </p>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="floating-card" id="card-02" onclick="location.href='healthcare.html'" style="cursor: pointer;">
+            <div class="floating-card__image-wrap">
+              <img src="card-2.png" alt="Healthcare elderly care" class="floating-card__image" loading="lazy">
+            </div>
+            <div class="floating-card__body">
+              <span class="floating-card__tag label-text">Healthcare</span>
+              <h3 class="floating-card__title">Healthcare</h3>
+              <p class="floating-card__desc">
+                &gt;HelpAge India <br>
+                &gt;Aahwahan Foundation <br>
+                &gt;People to People Health Foundation <br>
+                &gt;ActionAid Association India <br>
+              </p>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="floating-card" id="card-03" onclick="location.href='empowerment.html'" style="cursor: pointer;">
+            <div class="floating-card__image-wrap">
+              <img src="card-3.jpg" alt="Women empowerment" class="floating-card__image" loading="lazy">
+            </div>
+            <div class="floating-card__body">
+              <span class="floating-card__tag label-text">Empowerment</span>
+              <h3 class="floating-card__title">Gender Equality &amp; Women Empowerment</h3>
+              <p class="floating-card__desc">
+                &gt;SEWA (Self-Employed Women’s Association) <br>
+                &gt;Breakthrough India <br>
+                &gt;Azad Foundation <br>
+                &gt;Snehalaya <br>
+              </p>
+            </div>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="floating-card" id="card-04" onclick="location.href='hunger.html'" style="cursor: pointer;">
+            <div class="floating-card__image-wrap">
+              <img src="card-4.png" alt="Hunger issues food distribution" class="floating-card__image" loading="lazy">
+            </div>
+            <div class="floating-card__body">
+              <span class="floating-card__tag label-text">Hunger</span>
+              <h3 class="floating-card__title">Hunger Issues</h3>
+              <p class="floating-card__desc">
+                &gt;The Akshaya Patra Foundation <br>
+                &gt;Mukul Madhav Foundation (MMF) <br>
+                &gt;Sri Sathya Sai Annapoorna Trust <br>
+                &gt;Give.do (GiveIndia) <br>
+              </p>
+            </div>
+          </article>
+
+        </div><!-- /card-grid -->
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════
+         CLOSE & FOOTER
+    ═══════════════════════════════════════════════════════ -->
+    <section id="close" class="section-close">
+      <div class="close-top">
+        <div class="close-left">
+          <h2 class="close-headline">See through<br>the surface.</h2>
+          <p class="close-fineprint">Admin management portal &middot; Paardarsh Studio.</p>
+        </div>
+        <div class="close-right">
+          <a href="mailto:hello@paardarsh.studio" class="btn-primary" id="btn-contact">Get in touch</a>
+        </div>
+      </div>
+
+      <footer class="footer-strip" role="contentinfo">
+        <span class="footer-copy">&copy; 2026 Paardarsh Studio &middot; Nagpur, India &middot; All rights reserved</span>
+        <div class="footer-links">
+          <div class="footer-ngo-wrapper">
+            <a href="#services" class="footer-link">NGOs <span class="dropdown-caret">▴</span></a>
+            
+            <!-- NGO Dropdown Menu (Footer Popover) -->
+            <div class="ngo-dropdown-menu">
+              <div class="ngo-dropdown-header">
+                <span class="label-text">Partner NGOs</span>
+                <span class="label-text" style="color: var(--amber);">15 Organizations</span>
+              </div>
+              <div class="ngo-dropdown-grid">
+                <!-- Flood -->
+                <a href="flood.html" class="ngo-dropdown-item">
+                  <div class="ngo-dummy-logo">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+                  </div>
+                  <div class="ngo-dropdown-text">
+                    <span class="ngo-dropdown-name">Aahwahan Foundation</span>
+                    <span class="ngo-dropdown-cause">Flood Relief</span>
+                  </div>
+                </a>
+                <a href="flood.html" class="ngo-dropdown-item">
+                  <div class="ngo-dummy-logo">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+                  </div>
+                  <div class="ngo-dropdown-text">
+                    <span class="ngo-dropdown-name">SEEDS India</span>
+                    <span class="ngo-dropdown-cause">Flood Relief</span>
+                  </div>
+                </a>
+                <a href="flood.html" class="ngo-dropdown-item">
+                  <div class="ngo-dummy-logo">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+                  </div>
+                  <div class="ngo-dropdown-text">
+                    <span class="ngo-dropdown-name">Reliance Foundation</span>
+                    <span class="ngo-dropdown-cause">Flood Relief</span>
+                  </div>
+                </a>
+                <a href="flood.html" class="ngo-dropdown-item">
+                  <div class="ngo-dummy-logo">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+                  </div>
+                  <div class="ngo-dropdown-text">
+                    <span class="ngo-dropdown-name">Bal Raksha Bharat</span>
+                    <span class="ngo-dropdown-cause">Flood Relief</span>
+                  </div>
+                </a>
+                <!-- Healthcare -->
+                <a href="healthcare.html" class="ngo-dropdown-item">
+                  <div class="ngo-dummy-logo">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                  </div>
+                  <div class="ngo-dropdown-text">
+                    <span class="ngo-dropdown-name">HelpAge India</span>
+                    <span class="ngo-dropdown-cause">Healthcare</span>
+                  </div>
+                </a>
+                <a href="healthcare.html" class="ngo-dropdown-item">
+                  <div class="ngo-dummy-logo">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                  </div>
+                  <div class="ngo-dropdown-text">
+                    <span class="ngo-dropdown-name">People to People Health</span>
+                    <span class="ngo-dropdown-cause">Healthcare</span>
+                  </div>
+                </a>
+                <a href="healthcare.html" class="ngo-dropdown-item">
+                  <div class="ngo-dummy-logo">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                  </div>
+                  <div class="ngo-dropdown-text">
+                    <span class="ngo-dropdown-name">ActionAid Association</span>
+                    <span class="ngo-dropdown-cause">Healthcare</span>
+                  </div>
+                </a>
+                <!-- Empowerment -->
+                <a href="empowerment.html" class="ngo-dropdown-item">
+                  <div class="ngo-dummy-logo">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>
+                  </div>
+                  <div class="ngo-dropdown-text">
+                    <span class="ngo-dropdown-name">SEWA</span>
+                    <span class="ngo-dropdown-cause">Women Empowerment</span>
+                  </div>
+                </a>
+                <a href="empowerment.html" class="ngo-dropdown-item">
+                  <div class="ngo-dummy-logo">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>
+                  </div>
+                  <div class="ngo-dropdown-text">
+                    <span class="ngo-dropdown-name">Breakthrough India</span>
+                    <span class="ngo-dropdown-cause">Women Empowerment</span>
+                  </div>
+                </a>
+                <a href="empowerment.html" class="ngo-dropdown-item">
+                  <div class="ngo-dummy-logo">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>
+                  </div>
+                  <div class="ngo-dropdown-text">
+                    <span class="ngo-dropdown-name">Azad Foundation</span>
+                    <span class="ngo-dropdown-cause">Women Empowerment</span>
+                  </div>
+                </a>
+                <a href="empowerment.html" class="ngo-dropdown-item">
+                  <div class="ngo-dummy-logo">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>
+                  </div>
+                  <div class="ngo-dropdown-text">
+                    <span class="ngo-dropdown-name">Snehalaya</span>
+                    <span class="ngo-dropdown-cause">Women Empowerment</span>
+                  </div>
+                </a>
+                <!-- Hunger -->
+                <a href="hunger.html" class="ngo-dropdown-item">
+                  <div class="ngo-dummy-logo">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/></svg>
+                  </div>
+                  <div class="ngo-dropdown-text">
+                    <span class="ngo-dropdown-name">Akshaya Patra Foundation</span>
+                    <span class="ngo-dropdown-cause">Hunger Elimination</span>
+                  </div>
+                </a>
+                <a href="hunger.html" class="ngo-dropdown-item">
+                  <div class="ngo-dummy-logo">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/></svg>
+                  </div>
+                  <div class="ngo-dropdown-text">
+                    <span class="ngo-dropdown-name">Mukul Madhav Foundation</span>
+                    <span class="ngo-dropdown-cause">Hunger Elimination</span>
+                  </div>
+                </a>
+                <a href="hunger.html" class="ngo-dropdown-item">
+                  <div class="ngo-dummy-logo">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/></svg>
+                  </div>
+                  <div class="ngo-dropdown-text">
+                    <span class="ngo-dropdown-name">Annapoorna Trust</span>
+                    <span class="ngo-dropdown-cause">Hunger Elimination</span>
+                  </div>
+                </a>
+                <a href="hunger.html" class="ngo-dropdown-item">
+                  <div class="ngo-dummy-logo">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/></svg>
+                  </div>
+                  <div class="ngo-dropdown-text">
+                    <span class="ngo-dropdown-name">Give.do</span>
+                    <span class="ngo-dropdown-cause">Hunger Elimination</span>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </footer>
+
+      <div class="close-wordmark-wrap" aria-hidden="true">
+        <p class="close-wordmark">Paardarsh</p>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="main.js"></script>
+  <script type="module" src="firebase-config.js"></script>
+  <script type="module">
+    function waitForFirebase() {
+      return new Promise((resolve) => {
+        const check = () => {
+          if (window.firebaseAuth) resolve();
+          else setTimeout(check, 50);
+        };
+        check();
+      });
+    }
+
+    await waitForFirebase();
+    const auth = window.firebaseAuth;
+
+    /* Auth Guard */
+    window.onAuthStateChanged(auth, (user) => {
+      if (!user) {
+        window.location.href = 'login.html';
+        return;
+      }
+      document.getElementById('admin-loading').style.display = 'none';
+      document.getElementById('admin-content').style.display = 'block';
+
+      const tag = document.getElementById('admin-user-tag');
+      if (tag) {
+        tag.textContent = 'Admin: ' + (user.email || 'Authorized');
+      }
+    });
+
+    /* Sign Out */
+    document.getElementById('btn-admin-signout').addEventListener('click', async () => {
+      await window.firebaseSignOut(auth);
+      localStorage.removeItem('paardarsh_role');
+      window.location.href = 'login.html';
+    });
+
+    /* Payment Handler */
+    window.handlePayment = function (cause, btn) {
+      alert(`Redirecting to Razorpay / Stripe payment gateway for ${cause}...`);
+    };
+  </script>
+</body>
+
+</html>

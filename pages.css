@@ -1,0 +1,373 @@
+/* ─────────────────────────────────────────────────────────── */
+/* PAGE HERO                                                    */
+/* ─────────────────────────────────────────────────────────── */
+.page-hero {
+  position: relative;
+  height: 60vh;
+  min-height: 400px;
+  display: flex;
+  align-items: flex-end;
+  padding: 60px 10vw;
+  overflow: hidden;
+  border-bottom: 1px solid var(--hairline);
+  margin-top: var(--nav-h);
+}
+
+.page-hero__image-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.page-hero__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.page-hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(10, 21, 16, 0.95) 20%, rgba(10, 21, 16, 0.4) 100%);
+  z-index: 2;
+}
+
+.page-hero__content {
+  position: relative;
+  z-index: 3;
+  max-width: 800px;
+}
+
+.page-hero__tag {
+  color: var(--amber);
+  margin-bottom: 16px;
+  display: inline-block;
+}
+
+.page-hero__title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(32px, 5vw, 64px);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  margin-bottom: 16px;
+}
+
+.page-hero__subtitle {
+  font-family: var(--font-body);
+  font-size: clamp(14px, 1.8vw, 18px);
+  color: var(--ink-2);
+  font-weight: 400;
+  line-height: 1.5;
+  max-width: 60ch;
+}
+
+/* ─────────────────────────────────────────────────────────── */
+/* PAGE MAIN & SECTIONS                                         */
+/* ─────────────────────────────────────────────────────────── */
+.page-main {
+  background: var(--ground);
+}
+
+.page-section {
+  padding: 100px 10vw;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.page-section--alt {
+  background: rgba(4, 10, 7, 0.45);
+}
+
+.page-section__inner {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.page-section__label {
+  margin-bottom: 24px;
+}
+
+.page-section__headline {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(24px, 3.6vw, 48px);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: 40px;
+}
+
+.page-section__body {
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--ink-2);
+  max-width: 80ch;
+}
+
+.page-section__body p {
+  margin-bottom: 24px;
+}
+
+.page-section__body p:last-child {
+  margin-bottom: 0;
+}
+
+/* ─────────────────────────────────────────────────────────── */
+/* NGO GRID & CARDS                                             */
+/* ─────────────────────────────────────────────────────────── */
+.ngo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 32px;
+  margin-top: 40px;
+}
+
+.ngo-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1), border-color 0.3s ease;
+}
+
+.ngo-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(228, 236, 231, 0.16);
+}
+
+.ngo-card__name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.3;
+  color: var(--ink);
+  margin-bottom: 16px;
+}
+
+.ngo-card__desc {
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--ink-2);
+  margin-bottom: 24px;
+  flex-grow: 1;
+}
+
+.ngo-card__focus {
+  color: var(--teal);
+  font-size: 9.5px;
+}
+
+/* ─────────────────────────────────────────────────────────── */
+/* NGO LIST WITH SIDE-BY-SIDE PAYMENT                           */
+/* ─────────────────────────────────────────────────────────── */
+.ngo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.ngo-list-item {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  padding: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1),
+              border-color 0.3s ease,
+              box-shadow 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.28),
+    0 12px 28px rgba(0, 0, 0, 0.18);
+}
+
+.ngo-list-item:hover {
+  transform: translateY(-4px);
+  border-color: rgba(228, 236, 231, 0.16);
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.34),
+    0 20px 44px rgba(0, 0, 0, 0.24);
+}
+
+.ngo-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.ngo-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.ngo-header-row .ngo-card__name {
+  margin-bottom: 0;
+}
+
+.ngo-info .ngo-card__desc {
+  margin-bottom: 14px;
+  max-width: 65ch;
+}
+
+.ngo-payment {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-left: 24px;
+  border-left: 1px solid var(--hairline);
+}
+
+.payment-amount-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.payment-amount-input {
+  width: 100px;
+  padding: 9px 12px;
+  background: rgba(228, 236, 231, 0.05);
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 600;
+  transition: border-color 0.2s;
+}
+
+.payment-amount-input:focus {
+  outline: none;
+  border-color: rgba(232, 145, 60, 0.5);
+}
+
+/* ── Glowing Pay Now button ──────────────────────────────── */
+.btn-pay {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 22px;
+  font-family: var(--font-body);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #15201A;
+  background: var(--amber);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.3s;
+  white-space: nowrap;
+}
+
+.btn-pay:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 4px 16px rgba(232, 145, 60, 0.35),
+    0 8px 32px rgba(232, 145, 60, 0.2);
+}
+
+.btn-pay:active {
+  transform: translateY(0);
+}
+
+.btn-pay::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.25),
+    transparent
+  );
+  animation: shimmer 2.5s infinite;
+}
+
+@keyframes shimmer {
+  0% { left: -100%; }
+  100% { left: 200%; }
+}
+
+.btn-pay svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+/* ─────────────────────────────────────────────────────────── */
+/* CTA ROW                                                      */
+/* ─────────────────────────────────────────────────────────── */
+.page-cta-row {
+  display: flex;
+  gap: 16px;
+  margin-top: 48px;
+  flex-wrap: wrap;
+}
+
+/* ─────────────────────────────────────────────────────────── */
+/* FOOTER                                                       */
+/* ─────────────────────────────────────────────────────────── */
+.page-footer {
+  padding: 40px 10vw;
+  background: var(--ground-2);
+  border-top: 1px solid var(--hairline);
+}
+
+.page-footer__inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* RESPONSIVE */
+@media (max-width: 850px) {
+  .page-hero {
+    height: 50vh;
+    padding: 40px 6vw;
+  }
+  .page-section {
+    padding: 60px 6vw;
+  }
+  .page-footer {
+    padding: 30px 6vw;
+  }
+  .ngo-grid {
+    gap: 20px;
+  }
+  .ngo-list-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+  .ngo-payment {
+    padding-left: 0;
+    border-left: none;
+    border-top: 1px solid var(--hairline);
+    padding-top: 16px;
+    width: 100%;
+    justify-content: space-between;
+  }
+}

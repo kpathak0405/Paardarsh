@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Paardarsh — Healthcare initiatives in India. Learn about NGOs working on elderly care and public health.">
+  <title>Healthcare — Paardarsh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Sora:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="pages.css">
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+  <nav id="nav" role="navigation" aria-label="Primary">
+    <a href="index.html" class="nav-wordmark" aria-label="Paardarsh — home">Paardarsh<span class="nav-period"
+        aria-hidden="true">.</span></a>
+    <div class="nav-links">
+      <a href="index.html#services" class="nav-link" id="nav-services">NGOs</a>
+      <a href="index.html#dates" class="nav-link" id="nav-dates">Events</a>
+      <a href="index.html#close" class="nav-link" id="nav-contact">Contact</a>
+    </div>
+    <div class="nav-buttons">
+      <a href="login.html" class="nav-pill nav-pill--login" id="nav-login">Login</a>
+      <a href="index.html#close" class="nav-pill" id="nav-cta">Donate</a>
+    </div>
+  </nav>
+
+  <!-- HERO BANNER -->
+  <header class="page-hero">
+    <div class="page-hero__image-wrap">
+      <img src="card-2.png" alt="Healthcare elderly care" class="page-hero__image" loading="eager">
+      <div class="page-hero__overlay"></div>
+    </div>
+    <div class="page-hero__content">
+      <span class="label-text page-hero__tag">Healthcare</span>
+      <h1 class="page-hero__title">Healthcare</h1>
+      <p class="page-hero__subtitle">Bridging the gap in medical care for underserved communities across India</p>
+    </div>
+  </header>
+
+  <!-- CONTENT -->
+  <main class="page-main">
+
+    <section class="page-section">
+      <div class="page-section__inner">
+        <div class="page-section__label label-text">The Crisis</div>
+        <h2 class="page-section__headline">Healthcare in India</h2>
+        <div class="page-section__body">
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum consequat, nisi vel vehicula
+            tincidunt, turpis lectus ultrices nunc, vel bibendum ipsum odio sit amet enim. Phasellus at libero nec
+            tortor gravida fermentum. Curabitur volutpat, arcu vel malesuada interdum, sapien justo varius nisi, non
+            viverra elit est ac lacus. Nulla facilisi. Morbi in turpis vel elit sodales commodo id non eros.</p>
+          <p>Sed vitae magna eget nisl tincidunt tincidunt. Fusce sit amet sapien vel arcu bibendum accumsan.
+            Praesent in felis vel mauris feugiat congue. Integer vel eros quis nisi tincidunt hendrerit. Etiam
+            pulvinar eros vel sapien suscipit, at auctor dolor malesuada. Donec pharetra, velit vitae faucibus
+            tempor, lectus magna interdum libero, vel ultricies velit orci vel nisl.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section page-section--alt">
+      <div class="page-section__inner">
+        <div class="page-section__label label-text">NGOs Making a Difference</div>
+        <h2 class="page-section__headline">Our <em class="amber-text">Partners</em></h2>
+
+        <div class="ngo-list">
+
+          <article class="ngo-list-item">
+            <div class="ngo-info">
+              <div class="ngo-header-row">
+                <h3 class="ngo-card__name">HelpAge India</h3>
+                <button class="btn-pay" onclick="handleNgoPayment('HelpAge India', this)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+                  Donate
+                </button>
+              </div>
+              <p class="ngo-card__desc">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius
+                enim in eros elementum tristique. Duis cursus, mi quis viverra ornare, eros dolor interdum nulla, ut
+                commodo diam libero vitae erat.</p>
+              <span class="ngo-card__focus label-text">Elderly Care</span>
+            </div>
+          </article>
+
+          <article class="ngo-list-item">
+            <div class="ngo-info">
+              <div class="ngo-header-row">
+                <h3 class="ngo-card__name">Aahwahan Foundation</h3>
+                <button class="btn-pay" onclick="handleNgoPayment('Aahwahan Foundation', this)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+                  Donate
+                </button>
+              </div>
+              <p class="ngo-card__desc">Praesent sapien massa, convallis a pellentesque nec, egestas non nisi. Donec
+                sollicitudin molestie malesuada. Curabitur non nulla sit amet nisl tempus convallis quis ac lectus.</p>
+              <span class="ngo-card__focus label-text">Community Health</span>
+            </div>
+          </article>
+
+          <article class="ngo-list-item">
+            <div class="ngo-info">
+              <div class="ngo-header-row">
+                <h3 class="ngo-card__name">People to People Health Foundation</h3>
+                <button class="btn-pay" onclick="handleNgoPayment('People to People Health Foundation', this)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+                  Donate
+                </button>
+              </div>
+              <p class="ngo-card__desc">Curabitur aliquet quam id dui posuere blandit. Nulla porttitor accumsan
+                tincidunt. Vivamus magna justo, lacinia eget consectetur sed, convallis at tellus.</p>
+              <span class="ngo-card__focus label-text">Rural Health</span>
+            </div>
+          </article>
+
+          <article class="ngo-list-item">
+            <div class="ngo-info">
+              <div class="ngo-header-row">
+                <h3 class="ngo-card__name">ActionAid Association India</h3>
+                <button class="btn-pay" onclick="handleNgoPayment('ActionAid Association India', this)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+                  Donate
+                </button>
+              </div>
+              <p class="ngo-card__desc">Nulla quis lorem ut libero malesuada feugiat. Proin eget tortor risus. Donec
+                rutrum congue leo eget malesuada. Vestibulum ac diam sit amet quam vehicles elementum.</p>
+              <span class="ngo-card__focus label-text">Public Health</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="page-section__inner">
+        <div class="page-section__label label-text">How You Can Help</div>
+        <h2 class="page-section__headline">Take Action</h2>
+        <div class="page-section__body">
+          <p>Vivamus suscipit tortor eget felis porttitor volutpat. Curabitur arcu erat, accumsan id imperdiet et,
+            porttitor at sem. Nulla porttitor accumsan tincidunt. Quisque velit nisi, pretium ut lacinia in,
+            elementum id enim. Curabitur aliquet quam id dui posuere blandit. Pellentesque in ipsum id orci porta
+            dapibus.</p>
+          <p>Mauris blandit aliquet elit, eget tincidunt nibh pulvinar a. Vestibulum ante ipsum primis in faucibus
+            orci luctus et ultrices posuere cubilia curae. Donec velit neque, auctor sit amet aliquam vel, ullamcorper
+            sit amet ligula. Nulla quis lorem ut libero malesuada feugiat.</p>
+        </div>
+        <div class="page-cta-row">
+          <a href="index.html#close" class="btn-primary">Donate Now</a>
+          <a href="index.html#services" class="btn-ghost">View All Causes</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="page-footer">
+    <div class="page-footer__inner">
+      <span class="footer-copy">&copy; 2026 Paardarsh Studio &middot; Nagpur, India &middot; All rights reserved</span>
+    </div>
+  </footer>
+
+  <script>
+    function handleNgoPayment(ngoName, btn) {
+      if (!window.requireAuthAndDonate(ngoName)) return;
+      alert(`Redirecting to Razorpay / Stripe payment gateway for ${ngoName}...`);
+    }
+  </script>
+  <script type="module" src="firebase-config.js"></script>
+</body>
+
+</html>
